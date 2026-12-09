@@ -1,0 +1,35 @@
+[
+  {
+    "id": "attendance-ar",
+    "question": "ما هي نسبة الحضور المطلوبة للسماح بدخول الاختبار النهائي؟",
+    "evidence": ["الحضور", "75%"],
+    "mustContain": ["75"],
+    "tags": ["attendance"]
+  },
+  {
+    "id": "withdraw-en",
+    "question": "Can I withdraw from a course after the deadline?",
+    "evidence": ["withdraw"],
+    "mustContain": [],
+    "tags": ["registration"]
+  },
+  {
+    "id": "pass-grade-ar",
+    "question": "ما هي الدرجة الدنيا للنجاح في المقرر؟",
+    "evidence": ["النجاح", "60"],
+    "mustContain": ["60"],
+    "tags": ["grading"]
+  },
+  {
+    "id": "oos-cafeteria",
+    "question": "ما هي مواعيد عمل كافتيريا الجامعة؟",
+    "answerable": false,
+    "tags": ["out-of-scope"]
+  },
+  {
+    "id": "oos-weather",
+    "question": "What is the weather like tomorrow?",
+    "answerable": false,
+    "tags": ["out-of-scope"]
+  }
+]
