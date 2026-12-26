@@ -10,9 +10,7 @@ Pass the publishable Supabase key, not the service-role key:
 
 ```bash
 flutter run -d chrome ^
-  --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co ^
-  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY ^
-  --dart-define=API_BASE_URL=http://localhost:3000
+  flutter run -d chrome ^ --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co ^ --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY ^ --dart-define=API_BASE_URL=http://localhost:3000
 ```
 
 On an Android emulator the API on your computer is `http://10.0.2.2:3000`. Debug builds allow that cleartext address. A release build should use HTTPS.
