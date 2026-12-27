@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api_client.dart';
+import '../../core/brand.dart';
 import '../../core/feedback.dart';
 import '../../l10n/app_localizations.dart';
 import 'chat_controller.dart';
@@ -68,7 +69,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.chat),
+        title: BrandTitle(l10n.appTitle),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(3),
+          child: SizedBox(
+            height: 3,
+            width: double.infinity,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [Color(0xFF1F9D55), Color(0xFF0065A1)]),
+              ),
+            ),
+          ),
+        ),
         actions: [
           IconButton(
             tooltip: l10n.newChat,
@@ -141,23 +154,59 @@ class _EmptyChat extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final examples = [l10n.example1, l10n.example2, l10n.example3, l10n.example4];
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(l10n.greeting, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final example in examples)
-              ActionChip(
-                label: Text(example),
-                onPressed: enabled ? () => onExample(example) : null,
+    final theme = Theme.of(context);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: Column(
+            children: [
+              const IconTile(Icons.school_outlined, size: 64),
+              const SizedBox(height: 16),
+              Text(
+                l10n.greeting,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
-          ],
+              const SizedBox(height: 24),
+              LayoutBuilder(
+                builder: (context, box) {
+                  final width = box.maxWidth >= 560 ? (box.maxWidth - 12) / 2 : box.maxWidth;
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (final example in examples)
+                        SizedBox(
+                          width: width,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: aauShadow,
+                            ),
+                            child: Card(
+                              margin: EdgeInsets.zero,
+                              elevation: 0,
+                              clipBehavior: Clip.antiAlias,
+                              child: ListTile(
+                                enabled: enabled,
+                                contentPadding: const EdgeInsets.all(12),
+                                leading: const IconTile(Icons.help_outline),
+                                title: Text(example, style: theme.textTheme.bodyMedium),
+                                onTap: () => onExample(example),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }

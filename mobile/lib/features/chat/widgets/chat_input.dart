@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/brand.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ChatInput extends StatefulWidget {
@@ -33,9 +34,20 @@ class _ChatInputState extends State<ChatInput> {
     final l10n = AppLocalizations.of(context);
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-        child: Row(
+      child: Center(
+        heightFactor: 1,
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 900),
+          margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: Theme.of(context).brightness == Brightness.light
+                ? Colors.white
+                : Theme.of(context).colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: aauShadow,
+          ),
+          child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
@@ -50,13 +62,23 @@ class _ChatInputState extends State<ChatInput> {
               ),
             ),
             const SizedBox(width: 8),
-            IconButton.filled(
-              tooltip: l10n.send,
-              onPressed: widget.enabled ? _send : null,
-              icon: const Icon(Icons.send),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: widget.enabled ? aauGradient : null,
+                color: widget.enabled ? null : Theme.of(context).disabledColor,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: IconButton(
+                tooltip: l10n.send,
+                color: Colors.white,
+                disabledColor: Colors.white,
+                onPressed: widget.enabled ? _send : null,
+                icon: const Icon(Icons.send),
+              ),
             ),
           ],
         ),
+      ),
       ),
     );
   }

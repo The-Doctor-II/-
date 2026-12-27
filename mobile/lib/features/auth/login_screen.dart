@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/preference_pickers.dart';
 import 'auth_controller.dart';
@@ -50,7 +51,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             padding: const EdgeInsets.all(24),
             shrinkWrap: true,
             children: [
-              Icon(Icons.menu_book_outlined, size: 48, color: scheme.primary),
+              // White panel with blue band and yellow rule, after the site's header.
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  border: Border(
+                    top: BorderSide(color: aauBlue, width: 8),
+                    bottom: BorderSide(color: aauYellow, width: 4),
+                  ),
+                ),
+                child: Image.network(
+                  'https://aau.edu.sd/Modules/Home/images/LOGOs-ar.png',
+                  height: 72,
+                  semanticLabel: 'جامعة الزعيم الأزهري',
+                  webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.school_outlined, size: 56, color: aauBlue),
+                ),
+              ),
               const SizedBox(height: 12),
               Text(l10n.appTitle, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 8),
